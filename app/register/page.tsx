@@ -77,21 +77,21 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-100 text-slate-900 py-10 px-4 relative">
+    <div className="min-h-screen flex items-center justify-center bg-linear-to-b from-[#F8FAFC] via-[#E8F2FB] to-[#F8FAFC] text-[#1F2937] py-10 px-6 relative">
       
       {/* Simple Feedback Message */}
       {feedback && (
-        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex items-center p-4 mb-4 w-full max-w-xs rounded-lg shadow-2xl bg-white border border-slate-300 text-slate-800 transition-all">
+        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex items-center p-4 mb-4 w-full max-w-xs rounded-lg shadow-2xl bg-[#FFFFFF] border border-[#87BADD] text-[#1F2937] transition-all">
           <div className="ml-3 text-sm font-bold">{feedback}</div>
-          <button onClick={() => setFeedback("")} className="ml-auto bg-slate-100 hover:bg-slate-200 rounded-lg p-1 px-2">✕</button>
+          <button onClick={() => setFeedback("")} className="ml-auto bg-[#F8FAFC] hover:bg-[#87BADD] rounded-lg p-1 px-2">✕</button>
         </div>
       )}
 
       {/* Form */}
-      <form onSubmit={handleSubmit} className="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-2xl border border-slate-200 mt-8">
+      <form onSubmit={handleSubmit} className="bg-[#FFFFFF] p-8 rounded-2xl shadow-2xl w-full max-w-2xl border border-[#87BADD] mt-8">
         
         {/* HEADER */}
-        <div className="text-center -mt-12 mb-8">
+        <div className="text-center -mt-14 mb-8">
           <div className="flex justify-center mb-0 -mt-10"> 
             <div className="relative w-48 md:w-64 transition-transform duration-300 hover:scale-105">
               <Image 
@@ -99,21 +99,88 @@ export default function RegisterPage() {
               />
             </div>
           </div>
-          <p className="font-bold -mt-12 underline decoration-blue-200 text-3xl" style={{ color: '#2379C0' }}>
+          <p className="font-bold -mt-12 underline decoration-blue-200 text-3xl" style={{ color: '#006BB7' }}>
             Internship Registration Form
           </p>
         </div>
 
         {/* INPUT FIELDS */}
         <div className="grid md:grid-cols-2 gap-6">
-          <Input label="Full Name" placeholder="Enter full name" value={form.name} onChange={(v) => setForm({ ...form, name: v })} />
-          <Input label="Email Address" type="email" placeholder="Enter your email" value={form.email} onChange={(v) => setForm({ ...form, email: v })} />
-          <Input label="Phone Number" type="tel" placeholder="Enter Phone Number" value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} />
-          <Input label="College Name" placeholder="Enter college name" value={form.college} onChange={(v) => setForm({ ...form, college: v })} />
-          <Input label="Degree" placeholder="Enter Degree e.g B.Tech, BCA" value={form.degree} onChange={(v) => setForm({ ...form, degree: v })} />
-          <Input label="Last Exam Appeared" placeholder="e.g. Sem 3, Sem 6, Final Year" value={form.last_exam_appeared} onChange={(v) => setForm({ ...form, last_exam_appeared: v })} />
-          <Input label="CGPA / Percentage" type="number" placeholder="e.g. 8.5, 85.5" value={form.cgpa} onChange={(v) => setForm({ ...form, cgpa: v })} />
-          <Input label="Preferred Domain" placeholder="Enter Your Domain" value={form.domain} onChange={(v) => setForm({ ...form, domain: v })} />
+          <Input
+            label="Full Name"
+            placeholder="e.g. James Smith"
+            value={form.name}
+            onChange={(v) => setForm({ ...form, name: v })}
+          />
+
+          <Input
+            label="Email Address"
+            type="email"
+            placeholder="e.g. admin@gmail.com"
+            value={form.email}
+            onChange={(v) => setForm({ ...form, email: v })}
+          />
+
+          <Input
+            label="Phone Number"
+            type="tel"
+            placeholder="e.g. 9876543210"
+            value={form.phone}
+            onChange={(v) => setForm({ ...form, phone: v })}
+          />
+
+          <Input
+            label="University / College Name"
+            placeholder="e.g. Gujarat University"
+            value={form.college}
+            onChange={(v) => setForm({ ...form, college: v })}
+          />
+
+          <Input
+            label="Degree"
+            placeholder="e.g. B.Tech, BCA, MSc IT"
+            value={form.degree}
+            onChange={(v) => setForm({ ...form, degree: v })}
+          />
+
+          {/* YEAR DROPDOWN */}
+          <div>
+            <label className="block text-sm font-semibold mb-1 text-slate-700">
+              Year / Semester
+            </label>
+            <select
+              className="w-full border border-[#87BADD] p-3 rounded-lg focus:ring-2 focus:ring-[#87BADD] outline-none bg-[#FFFFFF] text-[#1F2937]"
+              value={form.last_exam_appeared}
+              onChange={(e) =>
+                setForm({ ...form, last_exam_appeared: e.target.value })
+              }
+            >
+              <option value="">Select Year</option>
+              <option value="Sem 1">Semester 1</option>
+              <option value="Sem 2">Semester 2</option>
+              <option value="Sem 3">Semester 3</option>
+              <option value="Sem 4">Semester 4</option>
+              <option value="Sem 5">Semester 5</option>
+              <option value="Sem 6">Semester 6</option>
+              <option value="Final Year">Final Year</option>
+              <option value="Passed Out">Passed Out</option>
+            </select>
+          </div>
+
+          <Input
+            label="CGPA / Percentage"
+            type="number"
+            placeholder="e.g. 8.5 or 85"
+            value={form.cgpa}
+            onChange={(v) => setForm({ ...form, cgpa: v })}
+          />
+
+          <Input
+            label="Preferred Domain"
+            placeholder="e.g. Web Development, Data Science"
+            value={form.domain}
+            onChange={(v) => setForm({ ...form, domain: v })}
+          />
           
           {/* DURATION FIELD */}
           <div>
@@ -123,12 +190,12 @@ export default function RegisterPage() {
                 type="number"
                 placeholder="Duration"
                 value={form.duration}
-                className="w-1/2 border border-slate-300 p-3 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-white text-slate-900"
+                className="w-1/2 border border-[#87BADD] p-3 rounded-lg focus:ring-2 focus:ring-[#87BADD] outline-none bg-[#FFFFFF] text-[#1F2937]"
                 onChange={(e) => setForm({ ...form, duration: e.target.value })}
               />
               <select
                 value={form.duration_unit}
-                className="w-1/2 border border-slate-300 p-3 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-white text-slate-900"
+                className="w-1/2 border border-[#87BADD] p-3 rounded-lg focus:ring-2 focus:ring-[#87BADD] outline-none bg-[#FFFFFF] text-[#1F2937]"
                 onChange={(e) => setForm({ ...form, duration_unit: e.target.value })}
               >
                 <option value="months">Months</option>
@@ -143,7 +210,7 @@ export default function RegisterPage() {
             <label className="block text-sm font-semibold mb-1 text-slate-700">How did you hear about us?</label>
             <select
               value={form.source}
-              className="w-full border border-slate-300 p-3 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-white text-slate-900"
+              className="w-full border border-[#87BADD] p-3 rounded-lg focus:ring-2 focus:ring-[#87BADD] outline-none bg-[#FFFFFF] text-[#1F2937]"
               onChange={(e) => setForm({ ...form, source: e.target.value })}
             >
               <option value="website">Website</option>
@@ -162,7 +229,7 @@ export default function RegisterPage() {
           <textarea 
             value={form.skills} 
             placeholder="e.g. React, Node.js, PHP, Tailwind" 
-            className="w-full border border-slate-300 p-3 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none h-24 bg-white text-slate-900" 
+            className="w-full border border-[#87BADD] p-3 rounded-lg focus:ring-2 focus:ring-[#87BADD] outline-none h-24 bg-[#FFFFFF] text-[#1F2937]" 
             onChange={(e) => setForm({ ...form, skills: e.target.value })} 
           />
         </div>
@@ -173,7 +240,7 @@ export default function RegisterPage() {
           <input 
             ref={fileInputRef}
             type="file" 
-            className="w-full border border-slate-300 p-2 rounded-lg bg-white text-slate-900 cursor-pointer" 
+            className="w-full border border-[#87BADD] p-2 rounded-lg bg-[#FFFFFF] text-[#1F2937] cursor-pointer" 
             onChange={(e) => setResume(e.target.files?.[0] || null)} 
           />
         </div>
@@ -181,7 +248,7 @@ export default function RegisterPage() {
         <button 
           disabled={loading} 
           type="submit" 
-          className={`mt-8 w-full py-4 rounded-lg font-bold text-white transition-all ${loading ? 'bg-slate-400 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-700 shadow-lg'}`}
+          className={`mt-8 w-full py-4 rounded-lg font-bold text-white transition-all ${loading ? 'bg-slate-400 cursor-not-allowed' : 'bg-[#FBAD48] hover:bg-[#F59E0B] shadow-lg'}`}
         >
           {loading ? "Submitting Application..." : "Apply Now"}
         </button>
@@ -208,7 +275,7 @@ function Input({ label, type = "text", placeholder, value, onChange }: InputProp
       </label>
       <input
         type={type}  value={value}  placeholder={placeholder} onChange={(e) => onChange(e.target.value)}
-        className="w-full border border-slate-300 p-3 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-white text-slate-900"
+        className="w-full border border-[#87BADD] p-3 rounded-lg focus:ring-2 focus:ring-[#87BADD] outline-none bg-[#FFFFFF] text-[#1F2937]"
         
       />
     </div>
