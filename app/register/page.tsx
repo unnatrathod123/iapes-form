@@ -30,6 +30,8 @@ export default function RegisterPage() {
   const [resume_path, setResume] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState("");
+const [feedbackType, setFeedbackType] = useState<"success" | "error" | "">("");
+
 
   // Form submit
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -45,7 +47,7 @@ export default function RegisterPage() {
         formData.append("resume_path", resume_path);
       }
 
-      const res = await fetch("http://127.0.0.1:8000/api/applicant/submit", { // Backednd api
+      const res = await fetch("https://mansi.durvasaprakrutik.com/api/applicant/submit", { // Backednd api
         method: "POST",
         body: formData,
         headers: { Accept: "application/json" },
@@ -56,6 +58,12 @@ export default function RegisterPage() {
       }
 
       setFeedback("Application submitted successfully!");
+      setFeedbackType("success");
+
+      setTimeout(() => {
+        setFeedback("");
+        setFeedbackType("");
+      }, 3000);
 
       // Reset Form
       setForm({
@@ -70,7 +78,13 @@ export default function RegisterPage() {
       }
 
     } catch (err: any) {
-      setFeedback(err.message || "Server error");
+      setFeedback(err.message || "Application submission failed.");
+      setFeedbackType("error");
+
+      setTimeout(() => {
+        setFeedback("");
+        setFeedbackType("");
+      }, 3000);
     } finally {
       setLoading(false);
     }
@@ -79,11 +93,33 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-linear-to-b from-[#F8FAFC] via-[#E8F2FB] to-[#F8FAFC] text-[#1F2937] py-10 px-6 relative">
       
-      {/* Simple Feedback Message */}
+      {/* Feedback Message */}
       {feedback && (
-        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex items-center p-4 mb-4 w-full max-w-xs rounded-lg shadow-2xl bg-[#FFFFFF] border border-[#87BADD] text-[#1F2937] transition-all">
-          <div className="ml-3 text-sm font-bold">{feedback}</div>
-          <button onClick={() => setFeedback("")} className="ml-auto bg-[#F8FAFC] hover:bg-[#87BADD] rounded-lg p-1 px-2">✕</button>
+        <div
+          className={`fixed top-5 left-1/2 -translate-x-1/2 z-50 flex items-center p-4 w-full max-w-xs rounded-lg shadow-2xl border transition-all
+          ${
+            feedbackType === "success"
+              ? "bg-green-50 border-green-400 text-green-700"
+              : "bg-red-50 border-red-400 text-red-700"
+          }`}
+        >
+          <span className="text-lg">
+            {feedbackType === "success" ? "✅" : "❌"}
+          </span>
+
+          <div className="ml-3 text-sm font-semibold">
+            {feedback}
+          </div>
+
+          <button
+            onClick={() => {
+              setFeedback("");
+              setFeedbackType("");
+            }}
+            className="ml-auto rounded-lg px-2 py-1 hover:bg-black/10"
+          >
+            ✕
+          </button>
         </div>
       )}
 
@@ -163,7 +199,6 @@ export default function RegisterPage() {
               <option value="Sem 5">Semester 5</option>
               <option value="Sem 6">Semester 6</option>
               <option value="Final Year">Final Year</option>
-              <option value="Passed Out">Passed Out</option>
             </select>
           </div>
 
