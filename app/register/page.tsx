@@ -16,7 +16,7 @@ interface FormState {
   duration: string;
   duration_unit: string;
   skills: string;
-  source: string;
+  
 }
 
 export default function RegisterPage() {
@@ -24,7 +24,7 @@ export default function RegisterPage() {
 
   // Form State
   const [form, setForm] = useState<FormState>({
-    name: "", email: "", phone: "", college: "", degree: "",  last_exam_appeared: "",   cgpa: "",    domain: "",    duration: "",    duration_unit: "months",    source: "website",  skills: "",
+    name: "", email: "", phone: "", college: "", degree: "",  last_exam_appeared: "",   cgpa: "",    domain: "",    duration: "",    duration_unit: "months",  skills: "",
   });
 
   const [resume_path, setResume] = useState<File | null>(null);
@@ -69,7 +69,7 @@ const [feedbackType, setFeedbackType] = useState<"success" | "error" | "">("");
       setForm({
         name: "", email: "", phone: "", college: "", degree: "",
         last_exam_appeared: "", cgpa: "", domain: "", duration: "",
-        duration_unit: "months", source: "website", skills: "",
+        duration_unit: "months", skills: "",
       });
       setResume(null);
       
@@ -239,23 +239,7 @@ const [feedbackType, setFeedbackType] = useState<"success" | "error" | "">("");
               </select>
             </div>
           </div>
-
-          {/* REFERENCE FIELD */}
-          <div>
-            <label className="block text-sm font-semibold mb-1 text-slate-700">How did you hear about us?</label>
-            <select
-              value={form.source}
-              className="w-full border border-[#87BADD] p-3 rounded-lg focus:ring-2 focus:ring-[#87BADD] outline-none bg-[#FFFFFF] text-[#1F2937]"
-              onChange={(e) => setForm({ ...form, source: e.target.value })}
-            >
-              <option value="website">Website</option>
-              <option value="search">Search</option>
-              <option value="social">Social Media</option>
-              <option value="linkedin">LinkedIn</option>
-              <option value="friend">Friend</option>
-              <option value="college">College/Institute</option>
-            </select>
-          </div>
+          
         </div>
 
         {/* SKILLS FIELD */}
