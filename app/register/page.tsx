@@ -10,13 +10,13 @@ interface FormState {
   phone: string;
   college: string;
   degree: string;
-  last_exam_appeared: string;
+  year: string;
   cgpa: string;
   domain: string;
   duration: string;
   duration_unit: string;
   skills: string;
-  
+  source: string;
 }
 
 export default function RegisterPage() {
@@ -24,7 +24,7 @@ export default function RegisterPage() {
 
   // Form State
   const [form, setForm] = useState<FormState>({
-    name: "", email: "", phone: "", college: "", degree: "",  last_exam_appeared: "",   cgpa: "",    domain: "",    duration: "",    duration_unit: "months",  skills: "",
+    name: "", email: "", phone: "", college: "", degree: "",  year: "",   cgpa: "",    domain: "",    duration: "",    duration_unit: "months",    source: "website",  skills: "",
   });
 
   const [resume_path, setResume] = useState<File | null>(null);
@@ -47,7 +47,7 @@ const [feedbackType, setFeedbackType] = useState<"success" | "error" | "">("");
         formData.append("resume_path", resume_path);
       }
 
-      const res = await fetch("https://iapes-3.onrender.com/api/applicant/submit", { // Backednd api
+      const res = await fetch("https://mansi.durvasaprakrutik.com/api/intern/apply", { // Backednd api
         method: "POST",
         body: formData,
         headers: { Accept: "application/json" },
@@ -68,8 +68,8 @@ const [feedbackType, setFeedbackType] = useState<"success" | "error" | "">("");
       // Reset Form
       setForm({
         name: "", email: "", phone: "", college: "", degree: "",
-        last_exam_appeared: "", cgpa: "", domain: "", duration: "",
-        duration_unit: "months", skills: "",
+        year: "", cgpa: "", domain: "", duration: "",
+        duration_unit: "months", source: "website", skills: "",
       });
       setResume(null);
       
@@ -186,9 +186,9 @@ const [feedbackType, setFeedbackType] = useState<"success" | "error" | "">("");
             </label>
             <select
               className="w-full border border-[#87BADD] p-3 rounded-lg focus:ring-2 focus:ring-[#87BADD] outline-none bg-[#FFFFFF] text-[#1F2937]"
-              value={form.last_exam_appeared}
+              value={form.year}
               onChange={(e) =>
-                setForm({ ...form, last_exam_appeared: e.target.value })
+                setForm({ ...form, year: e.target.value })
               }
             >
               <option value="">Select Year</option>
@@ -239,18 +239,17 @@ const [feedbackType, setFeedbackType] = useState<"success" | "error" | "">("");
               </select>
             </div>
           </div>
-          
-        </div>
 
-        {/* SKILLS FIELD */}
-        <div className="mt-6">
-          <label className="block text-sm font-semibold mb-1 text-slate-700">Skills (comma separated)</label>
-          <textarea 
-            value={form.skills} 
-            placeholder="e.g. React, Node.js, PHP, Tailwind" 
-            className="w-full border border-[#87BADD] p-3 rounded-lg focus:ring-2 focus:ring-[#87BADD] outline-none h-24 bg-[#FFFFFF] text-[#1F2937]" 
-            onChange={(e) => setForm({ ...form, skills: e.target.value })} 
-          />
+          {/* SKILLS FIELD */}
+          <div>
+            <label className="block text-sm font-semibold mb-1 text-slate-700">Skills (comma separated)</label>
+            <textarea 
+              value={form.skills} 
+              placeholder="e.g. React, Node.js, PHP, Tailwind" 
+              className="w-full border border-[#87BADD] p-3 rounded-lg focus:ring-2 focus:ring-[#87BADD] outline-none h-13 bg-[#FFFFFF] text-[#1F2937]" 
+              onChange={(e) => setForm({ ...form, skills: e.target.value })} 
+            />
+          </div>  
         </div>
 
         {/* RESUME UPLOAD */}
